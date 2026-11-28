@@ -1,79 +1,106 @@
 # Mathreya Mobile
 
-A Flutter mobile shell for the [Mathreya women's and maternal health platform](https://mathreya-web.vercel.app/). The app provides an Android and iOS entry point to the existing web experience using a native WebView.
+Mathreya Mobile is a Flutter application that brings the Mathreya women's and
+maternal health platform to Android and iOS. It presents the existing HTTPS
+web experience inside a native WebView, with branded launcher icons and
+mobile-friendly loading, retry, and navigation behavior.
 
-## Features
+> This repository contains the mobile client shell. The website and its
+> backend remain hosted by the existing Mathreya web platform.
 
-- Loads the Mathreya platform over HTTPS.
-- Displays page-loading progress and a retry screen when the site cannot be reached.
-- Supports WebView history navigation with the Android system back button.
-- Uses the Mathreya brand artwork for Android and iOS launcher icons.
+## Highlights
+
+- One Flutter codebase for Android and iOS.
+- Native Android WebView and iOS WKWebView through
+  [`webview_flutter`](https://pub.dev/packages/webview_flutter).
+- Loading progress and a retry screen for main-page connection failures.
+- WebView history navigation using Android system back and an in-app back
+  button on both platforms.
+- Mathreya launcher artwork for Android adaptive icons and iOS app icons.
+- HTTPS-only website entry point.
 
 ## Technology
 
-- Flutter and Dart
-- [`webview_flutter`](https://pub.dev/packages/webview_flutter)
-- [`flutter_launcher_icons`](https://pub.dev/packages/flutter_launcher_icons)
+| Area | Technology |
+| --- | --- |
+| Application | Flutter, Dart |
+| Web content | `webview_flutter` |
+| Android | Kotlin host project, Gradle |
+| iOS | Swift host project, Xcode, CocoaPods |
+| Launcher icons | `flutter_launcher_icons` |
 
-## Getting started
+## Requirements
 
-### Requirements
+- Flutter SDK and Dart version compatible with `pubspec.yaml`
+- Android Studio and Android SDK to build for Android
+- macOS, Xcode, and CocoaPods to build for iOS
+- Internet access to load the live Mathreya website
 
-- Flutter SDK compatible with the Dart constraint in `pubspec.yaml`
-- Android Studio and an Android SDK for Android builds
-- macOS and Xcode for iOS builds
+The iOS project targets iOS 13.0 and later. iOS builds cannot be produced on
+Windows; use macOS with Xcode installed.
 
-### Run on a connected device
+## Run locally
+
+Fetch dependencies and list available devices:
 
 ```shell
 flutter pub get
 flutter devices
+```
+
+Run on a connected Android or iOS device:
+
+```shell
 flutter run -d <device-id>
 ```
 
-### Build
+For iOS, connect and trust the iPhone from a Mac running Xcode, then select the
+iOS device shown by `flutter devices`.
 
-Create an Android APK:
+## Build
+
+Android release APK:
 
 ```shell
 flutter build apk --release
 ```
 
-Create an Android App Bundle:
+Android App Bundle:
 
 ```shell
 flutter build appbundle --release
 ```
 
-Build for iOS (macOS and Xcode required):
+iOS release build (macOS and Xcode required):
 
 ```shell
 flutter build ios --release
 ```
 
-## Project structure
+Before distributing an iOS app, configure the Apple Developer team and signing
+settings in Xcode.
 
-```text
-lib/main.dart                         App entry point and WebView shell
-assets/images/mathreya_logo.png       Mathreya launcher artwork
-android/                              Android host project
-ios/                                  iOS host project
-test/                                 Flutter tests
-```
+## Quality checks
 
-To regenerate the platform launcher icons after changing the logo, run:
-
-```shell
-dart run flutter_launcher_icons
-```
-
-## Validation
+Run the analyzer and automated tests:
 
 ```shell
 flutter analyze
 flutter test
 ```
 
-## Runtime note
+## Repository layout
 
-The app loads the live website, so an internet connection is required. Website content is served by the existing Mathreya web platform; this repository contains the mobile shell, not the website backend.
+```text
+lib/main.dart                          Flutter app and WebView shell
+assets/images/mathreya_logo.png        Source launcher artwork
+android/                               Android platform project
+ios/                                   iOS platform project and CocoaPods setup
+test/                                  Flutter tests
+```
+
+After replacing the launcher source image, regenerate platform icons with:
+
+```shell
+dart run flutter_launcher_icons
+```

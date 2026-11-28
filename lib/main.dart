@@ -126,6 +126,17 @@ class _MathreyaShellState extends State<MathreyaShell> {
         }
       },
       child: Scaffold(
+        appBar: _canGoBack
+            ? AppBar(
+                toolbarHeight: 48,
+                title: const Text('Mathreya'),
+                leading: IconButton(
+                  tooltip: 'Go back',
+                  onPressed: _goBack,
+                  icon: const Icon(Icons.arrow_back_rounded),
+                ),
+              )
+            : null,
         body: SafeArea(
           bottom: false,
           child: Stack(
